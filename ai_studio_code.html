@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Games Shop — Игровые донаты, Steam и подписки</title>
+  <meta name="description" content="Games Shop: пополнение Steam, Telegram Stars и Premium, AI-подписки, Standoff 2, Mobile Legends BB, Brawl Stars и Roblox в UZS, RUB и USD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --obsidian: #0b1120;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #047857;
+      --danger: #dc2626;
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg);
+      color: var(--text); line-height: 1.5; overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display { font-family: var(--font-display); margin: 0; }
+    .font-mono { font-family: var(--font-mono); }
+    .nums { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    /* Header: 3 zones */
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    @media (min-width: 640px) { .header-inner { height: 64px; gap: 32px; } }
+    .brand {
+      font-family: var(--font-display); font-size: 17px; font-weight: 700;
+      letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0;
+      background: none; border: 0; color: var(--text); cursor: pointer; padding: 0;
+    }
+    .nav {
+      display: flex; align-items: center; gap: 16px; overflow-x: auto;
+      scrollbar-width: none; min-width: 0;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) { .nav { gap: 28px; } }
+    .nav-btn {
+      background: none; border: 0; border-bottom: 2px solid transparent;
+      padding: 6px 0; font-size: 13px; font-weight: 500; color: var(--muted);
+      white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: color .15s, border-color .15s;
+    }
+    @media (min-width: 640px) { .nav-btn { font-size: 14px; } }
+    .nav-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .nav-btn:hover { color: var(--text); }
+    .auth-btn {
+      background: #020617; color: #fff; border: 0; border-radius: 12px;
+      padding: 8px 14px; min-height: 38px; font-size: 13px; font-weight: 600;
+      white-space: nowrap; max-width: 140px; overflow: hidden; text-overflow: ellipsis;
+      flex-shrink: 0; cursor: pointer; transition: background .15s;
+    }
+    .auth-btn:hover { background: #1e293b; }
+
+    /* Hero */
+    .hero-wrap { padding-top: 20px; }
+    @media (min-width: 640px) { .hero-wrap { padding-top: 32px; } }
+    .hero {
+      position: relative; background: var(--obsidian); color: #fff;
+      border: 1px solid #1e293b; border-radius: 20px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr;
+    }
+    @media (min-width: 960px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 12% 18%, rgba(37,99,235,.26), transparent 55%);
+    }
+    .hero-left {
+      position: relative; padding: 24px 20px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 24px;
+    }
+    @media (min-width: 640px) { .hero-left { padding: 38px 40px; gap: 32px; } }
+    .kicker {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #cbd5e1;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.75rem); line-height: 1.12;
+      font-weight: 700; text-wrap: balance; margin-top: 12px;
+    }
+    .hero-sub { color: #cbd5e1; font-size: 14px; max-width: 520px; margin: 12px 0 0; }
+    @media (min-width: 640px) { .hero-sub { font-size: 15px; } }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff; border: 0; border-radius: 12px;
+      padding: 12px 22px; min-height: 44px; font-size: 14px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: background .15s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #020617; color: #fff; border: 0; border-radius: 12px;
+      padding: 12px 20px; min-height: 44px; font-size: 14px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #fff; color: var(--text); border: 1px solid #cbd5e1;
+      border-radius: 12px; padding: 10px 18px; min-height: 42px; font-size: 13px;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .hero-link { font-size: 13px; font-weight: 500; color: #60a5fa; }
+    .hero-link.muted { color: #cbd5e1; }
+    .hero-link:hover { text-decoration: underline; }
+    .hero-right {
+      position: relative; padding: 24px 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #13223f 55%, rgba(29,78,216,.38) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      border-top: 1px solid #1e293b;
+    }
+    @media (min-width: 960px) { .hero-right { border-top: 0; border-left: 1px solid #1e293b; padding: 36px; } }
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .showcase-box {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px; padding: 14px;
+    }
+    .showcase-box .lbl { font-size: 11px; color: #94a3b8; }
+    .showcase-box .val { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-top: 3px; }
+
+    /* Toolbar & Filters */
+    .section { padding: 28px 0 56px; }
+    .toolbar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (min-width: 960px) {
+      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; padding: 16px; }
+    }
+    .search-input {
+      width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--border);
+      border-radius: 12px; background: #f8fafc; font-size: 16px; outline: none;
+    }
+    @media (min-width: 640px) { .search-input { font-size: 14px; } }
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+    .switch-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .seg {
+      display: flex; gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 12px;
+      overflow-x: auto; max-width: 100%; scrollbar-width: none;
+    }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      border: 0; background: transparent; color: #475569; padding: 6px 10px; min-height: 34px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.07); }
+
+    .filters-row {
+      margin-top: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    @media (min-width: 900px) {
+      .filters-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .games-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none; min-width: 0;
+    }
+    .games-scroll::-webkit-scrollbar { display: none; }
+    .game-tab {
+      background: #fff; border: 1px solid var(--border); color: #334155;
+      padding: 8px 14px; min-height: 38px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    }
+    .game-tab.active { background: #020617; color: #fff; border-color: #020617; }
+
+    /* Product Grid */
+    .grid {
+      margin-top: 20px; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(15,23,42,.12); }
+    .art {
+      aspect-ratio: 4 / 3; padding: 20px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; user-select: none;
+    }
+    .art-glow {
+      position: absolute; right: -36px; top: -36px; width: 130px; height: 130px;
+      border-radius: 999px; background: radial-gradient(circle, rgba(255,255,255,.3), transparent 70%);
+      pointer-events: none;
+    }
+    .art-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; opacity: .82; }
+    .art-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.25; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-title { font-size: 17px; font-weight: 600; color: var(--text); margin-top: 6px; line-height: 1.3; }
+    .card-desc {
+      font-size: 13px; color: #475569; margin: 6px 0 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-foot {
+      padding-top: 12px; border-top: 1px solid #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .price { font-size: 18px; font-weight: 700; color: var(--text); }
+    .fee-note { font-size: 12px; color: var(--muted); }
+
+    /* Views & Panels */
+    .panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .field-label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .input, .textarea, .select {
+      width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #cbd5e1;
+      border-radius: 12px; font-size: 16px; background: #fff; outline: none;
+    }
+    @media (min-width: 640px) { .input, .textarea, .select { font-size: 14px; } }
+    .input:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { min-height: 70px; resize: vertical; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 580px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* Modals */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(2,6,23,.62);
+      backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 620px; max-height: 92dvh; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 24px 48px rgba(2,6,23,.25);
+    }
+    .modal.sm { max-width: 440px; }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .close-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: #334155; font-size: 18px; cursor: pointer; flex-shrink: 0;
+    }
+    .alert { padding: 12px 14px; border-radius: 12px; font-size: 13px; border: 1px solid; }
+    .alert.err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .alert.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .alert.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .box-soft { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .pay-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 540px) { .pay-grid { grid-template-columns: 1fr 1fr; } }
+    .pay-opt {
+      text-align: left; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: #fff; cursor: pointer;
+    }
+    .pay-opt.active { border-color: var(--accent); background: #eff6ff; }
+    .footer { border-top: 1px solid var(--border); background: #fff; padding: 22px 0; font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brandBtn">Games Shop</button>
+      <nav class="nav" id="navBar"></nav>
+      <button type="button" class="auth-btn" id="openAuthBtn">Войти</button>
+    </div>
+  </header>
+
+  <main id="appRoot"></main>
+
+  <footer class="footer">
+    <div class="container row-between">
+      <span id="footerBrand">Games Shop — Цифровые товары и игровые донаты.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <a href="https://t.me/Ibrohim0077_700" target="_blank" rel="noopener noreferrer">@Ibrohim0077_700</a>
+        <a href="https://t.me/isbot_kanal0077" target="_blank" rel="noopener noreferrer">@isbot_kanal0077</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, query, where, limit, orderBy, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_GkJdnmifNGRuHEs4pdGzE130PDnYfOQ",
+      authDomain: "gen-lang-client-0935110464.firebaseapp.com",
+      projectId: "gen-lang-client-0935110464",
+      storageBucket: "gen-lang-client-0935110464.firebasestorage.app",
+      messagingSenderId: "141169510568",
+      appId: "1:141169510568:web:1fa6469ac21647b1971a9d"
+    };
+    const FIRESTORE_DB_ID = "ai-studio-425d25a4-51e3-4d2f-883e-60a977b86ce5";
+    const ADMIN_EMAIL = "916113377kkkk@gmail.com";
+    const SUPPORT_URL = "https://t.me/Ibrohim0077_700";
+
+    let auth = null, db = null, googleProvider = null;
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      auth = getAuth(fbApp);
+      googleProvider = new GoogleAuthProvider();
+      db = getFirestore(fbApp, FIRESTORE_DB_ID);
+    } catch (e) { console.warn('Firebase init fallback:', e); }
+
+    const UZS_RATE = 13000;
+    const DEFAULT_SETTINGS = {
+      storeName: 'Games Shop',
+      channelUrl: 'https://t.me/isbot_kanal0077',
+      cardNumber: '4916 9909 2519 9561',
+      cardHolder: 'IBROHIM',
+      bankName: 'Uzcard / Humo / Visa',
+      cryptoAddress: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE',
+      paymentNoteRu: 'Переведите точную сумму на карту 4916 9909 2519 9561, укажите код заказа и отправьте заявку в Telegram.',
+      paymentNoteEn: 'Transfer the exact amount to card 4916 9909 2519 9561 and send your order to Telegram.',
+      referralDiscountPercent: 5,
+      referralRewardPercent: 5,
+      feeCardTransfer: 0,
+      feeSbp: 1.5,
+      feeCardGateway: 3.5,
+      feeCrypto: 0.5,
+      rateUZS: UZS_RATE,
+      rateRUB: 92.5,
+      rateEUR: 0.92,
+      rateKZT: 485,
+      rateUAH: 41.2
+    };
+
+    const mk = (id, game, titleRu, titleUz, titleEn, uzs, category, imageKey, descRu, descUz, descEn) => ({
+      id, game, titleRu, titleUz, titleEn,
+      descriptionRu: descRu || `${game}: быстрое оформление. Поддержка @Ibrohim0077_700.`,
+      descriptionUz: descUz || `${game}: tez va ishonchli. Murojaat: @Ibrohim0077_700.`,
+      descriptionEn: descEn || `${game}: fast delivery. Support @Ibrohim0077_700.`,
+      category, priceUsd: Number((uzs / UZS_RATE).toFixed(6)),
+      badge: 'Автовыдача', imageKey, autoDelivery: true, requiresAccountLogin: false, stockCount: 250, active: true
+    });
+
+    const DEFAULT_PRODUCTS = [
+      ...[1,5,10,15,20,25,50].map(u => mk(`steam_donate_${u}`, 'Steam', `Пополнение Steam $${u}`, `Steam Donate $${u}`, `Steam Donate $${u}`, u*13000, 'bundle', 'steam', 'Пополнение по логину Steam без входа в аккаунт.', 'Akkauntga kirmasdan login orqali.', 'Via Steam login without password.')),
+      ...[
+        [40,7000],[80,14000],[120,21000],[160,28000],[200,35000],[240,42000],[280,49000],[320,55000],
+        [360,60000],[400,65000],[500,72000],[540,75000],[580,79000],[620,86000],[660,93000],[700,100000],
+        [740,107000],[780,114000],[820,120000],[860,125000],[1000,130000],[1500,195000],[2000,260000],
+        [3625,455000],[5250,650000],[11000,1300000],[24000,2600000]
+      ].map(([r,u]) => mk(`roblox_${r}_rbx`, 'Roblox', `${r} Robux`, `${r} Robux`, `${r} Robux`, u, 'currency', 'roblox', 'Через ник/пароль или QuickLogin.', 'Nik va parol yoki QuickLogin orqali.', 'Via credentials or QuickLogin.')),
+      mk('roblox_plus_base', 'Roblox', 'Roblox Plus (1 мес)', 'Roblox Plus (1 oy)', 'Roblox Plus (1 Mo)', 65000, 'pass', 'roblox'),
+      mk('roblox_plus_500', 'Roblox', 'Roblox 500 Plus (1 мес)', 'Roblox 500 Plus (1 oy)', 'Roblox 500 Plus', 120000, 'pass', 'roblox'),
+      mk('roblox_plus_1000', 'Roblox', 'Roblox 1000 Plus (1 мес)', 'Roblox 1000 Plus (1 oy)', 'Roblox 1000 Plus', 170000, 'pass', 'roblox'),
+      mk('roblox_plus_2000', 'Roblox', 'Roblox 2000 Plus (1 мес)', 'Roblox 2000 Plus (1 oy)', 'Roblox 2000 Plus', 280000, 'pass', 'roblox'),
+      mk('tg_prem_1m', 'Telegram', 'Telegram Premium 1 месяц', 'Telegram Premium 1 oy', 'Telegram Premium 1 Mo', 50000, 'subscription', 'telegram', 'По username.', 'Username orqali.', 'Via username.'),
+      mk('tg_prem_3m', 'Telegram', 'Telegram Premium 3 месяца', 'Telegram Premium 3 oy', 'Telegram Premium 3 Mo', 180000, 'subscription', 'telegram', 'Без входа через username.', 'Akkauntga kirmasdan username orqali.', 'No login via username.'),
+      mk('tg_prem_6m', 'Telegram', 'Telegram Premium 6 месяцев', 'Telegram Premium 6 oy', 'Telegram Premium 6 Mo', 240000, 'subscription', 'telegram', 'Без входа через username.', 'Akkauntga kirmasdan username orqali.', 'No login via username.'),
+      mk('tg_prem_1y', 'Telegram', 'Telegram Premium 1 год', 'Telegram Premium 1 yil', 'Telegram Premium 1 Yr', 300000, 'subscription', 'telegram'),
+      ...[
+        [50,15000],[75,20000],[100,26000],[150,38000],[200,50000],[250,64000],[300,74000],
+        [350,86000],[400,100000],[450,112000],[500,125000],[750,185000],[1000,245000]
+      ].map(([s,u]) => mk(`tg_stars_${s}`, 'Telegram', `${s} Telegram Stars`, `${s} Telegram Stars`, `${s} Telegram Stars`, u, 'currency', 'telegram', 'Без входа через @username.', 'Akkauntga kirmasdan @username orqali.', 'No login via @username.')),
+      ...[
+        [30,30000],[80,80000],[170,150000],[360,280000],[950,700000],[2000,1400000]
+      ].map(([g,u]) => mk(`brawl_${g}_gems`, 'Brawl Stars', `${g} Гемов`, `${g} Gem`, `${g} Gems`, u, 'currency', 'brawl')),
+      mk('brawl_pass', 'Brawl Stars', 'Brawl Pass', 'Brawl Pass', 'Brawl Pass', 70000, 'pass', 'brawl'),
+      mk('brawl_pass_plus', 'Brawl Stars', 'Brawl Pass Plus', 'Brawl Pass Plus', 'Brawl Pass Plus', 100000, 'pass', 'brawl'),
+      ...[
+        [50,15000],[150,40000],[250,60000],[500,135000],[750,200000],[1000,250000],[1250,300000],
+        [1500,375000],[1750,440000],[2000,495000],[2250,550000],[2500,625000],[2750,680000],
+        [3000,735000],[3500,870000],[4000,960000],[5000,1250000]
+      ].map(([d,u]) => mk(`mlbb_${d}`, 'Mobile Legends', `${d} Алмазов`, `${d} Olmos`, `${d} Diamonds`, u, 'currency', 'mlbb')),
+      mk('mlbb_epic_bundle', 'Mobile Legends', 'Epic Bundle (Set)', 'Epic Bundle (Set)', 'Epic Bundle (Set)', 60000, 'bundle', 'mlbb'),
+      mk('mlbb_elite_bundle', 'Mobile Legends', 'Elite Bundle (Set)', 'Elite Bundle (Set)', 'Elite Bundle (Set)', 15000, 'bundle', 'mlbb'),
+      ...[
+        [100,30000],[200,57000],[500,125000],[700,200000],[1000,240000],[3000,500000]
+      ].map(([g,u]) => mk(`standoff_${g}g`, 'Standoff 2', `${g} Gold`, `${g} Gold`, `${g} Gold`, u, 'currency', 'standoff')),
+      mk('ai_claude_pro_1m', 'AI Подписки', 'Claude Pro (1 мес)', 'Claude Pro (1 oy)', 'Claude Pro (1 Mo)', 300000, 'subscription', 'ai'),
+      mk('ai_claude_pro_1y', 'AI Подписки', 'Claude Pro (1 год)', 'Claude Pro (1 yil)', 'Claude Pro (1 Yr)', 2900000, 'subscription', 'ai'),
+      mk('ai_claude_max_1m', 'AI Подписки', 'Claude Max (1 мес)', 'Claude Max (1 oy)', 'Claude Max (1 Mo)', 1700000, 'subscription', 'ai'),
+      mk('ai_claude_ultra_1m', 'AI Подписки', 'Claude Ultra (1 мес)', 'Claude Ultra (1 oy)', 'Claude Ultra (1 Mo)', 3400000, 'subscription', 'ai'),
+      mk('ai_chatgpt_go', 'AI Подписки', 'ChatGPT Go', 'ChatGPT Go', 'ChatGPT Go', 80000, 'subscription', 'ai'),
+      mk('ai_chatgpt_plus', 'AI Подписки', 'ChatGPT Plus', 'ChatGPT Plus', 'ChatGPT Plus', 300000, 'subscription', 'ai'),
+      mk('ai_chatgpt_pro_100', 'AI Подписки', 'ChatGPT Pro 100', 'ChatGPT Pro 100', 'ChatGPT Pro 100', 1400000, 'subscription', 'ai'),
+      mk('ai_chatgpt_pro_200', 'AI Подписки', 'ChatGPT Pro 200', 'ChatGPT Pro 200', 'ChatGPT Pro 200', 2500000, 'subscription', 'ai'),
+      mk('ai_chatgpt_pro_300', 'AI Подписки', 'ChatGPT Pro 300', 'ChatGPT Pro 300', 'ChatGPT Pro 300', 6800000, 'subscription', 'ai'),
+      mk('ai_nova_pro_1m', 'AI Подписки', 'NOVA Pro (1 мес)', 'NOVA Pro (1 oy)', 'NOVA Pro (1 Mo)', 200000, 'subscription', 'ai'),
+      mk('ai_nova_max_1m', 'AI Подписки', 'NOVA Max (1 мес)', 'NOVA Max (1 oy)', 'NOVA Max (1 Mo)', 400000, 'subscription', 'ai'),
+      mk('ai_gemini_plus_1m', 'AI Подписки', 'Gemini Plus (1 мес)', 'Gemini Plus (1 oy)', 'Gemini Plus (1 Mo)', 100000, 'subscription', 'ai'),
+      mk('ai_gemini_pro_1m', 'AI Подписки', 'Gemini Pro (1 мес)', 'Gemini Pro (1 oy)', 'Gemini Pro (1 Mo)', 300000, 'subscription', 'ai'),
+      mk('ai_gemini_ultra_1m', 'AI Подписки', 'Gemini Ultra (1 мес)', 'Gemini Ultra (1 oy)', 'Gemini Ultra (1 Mo)', 1300000, 'subscription', 'ai'),
+      mk('treadmill_1h', 'Treadmill', 'Treadmill Турбо (1 час)', 'Treadmilda turb (1 soat)', 'Treadmill Turbo (1h)', 9000, 'bundle', 'treadmill'),
+      mk('treadmill_5h', 'Treadmill', 'Treadmill Турбо (5 часов)', 'Treadmilda turb (5 soat)', 'Treadmill Turbo (5h)', 32000, 'bundle', 'treadmill'),
+      mk('treadmill_night', 'Treadmill', 'Treadmill Турбо (До утра)', 'Treadmilda turb (Do utra)', 'Treadmill (Overnight)', 46000, 'bundle', 'treadmill')
+    ];
+
+    const I18N = {
+      ru: {
+        nav: { catalog: 'Каталог', orders: 'Покупки', referrals: 'Рефералы', admin: 'Админ' },
+        signIn: 'Войти', signOut: 'Выйти',
+        heroTitle: 'Игровые донаты и пополнение Steam с мгновенной выдачей',
+        heroSub: 'Пополнение Steam, Roblox, Brawl Stars, MLBB, Telegram Stars и AI-подписок в сумах, рублях и долларах.',
+        heroCta: 'Выбрать товар', search: 'Поиск игры, Steam или товара...',
+        allGames: 'Все игры', cats: { ALL: 'Все', currency: 'Валюта', pass: 'Пропуски', subscription: 'Подписки', bundle: 'Наборы/Steam' },
+        auto: 'Автовыдача', stock: 'В наличии', buy: 'Купить', showMore: 'Показать ещё', feeFrom: 'Комиссия от',
+        checkout: 'Оформление заказа', qty: 'Количество',
+        nickLbl: 'Игровой никнейм / Логин Steam / ID *', nickPh: 'Например: Player123 или steam_login',
+        contactLbl: 'Телефон или Telegram для связи *', contactPh: '+998 90 123 45 67 или @username',
+        passLbl: 'Пароль (если нужен вход в аккаунт)', passPh: 'Опционально — передаётся владельцу',
+        commLbl: 'Комментарий к заказу', commPh: 'Регион, сервер или пожелания...',
+        refLbl: 'Реферальный код', payTitle: 'Способ оплаты и карта владельца',
+        payMethods: { card_transfer: 'Перевод на карту владельца', sbp: 'СБП / Быстрый платёж', card_gateway: 'Карта онлайн', crypto: 'USDT (TRC-20)' },
+        copy: 'Копировать', copied: 'Скопировано', total: 'Итого к оплате',
+        submit: 'Оформить заказ', sendTg: 'Отправить заказ в Telegram (@Ibrohim0077_700)',
+        errNick: 'Введите никнейм / логин / ID (минимум 2 символа).',
+        errContact: 'Укажите номер телефона или Telegram для связи (минимум 3 символа).',
+        ordersEmpty: 'У вас пока нет покупок.', refSignIn: 'Войдите через Google, чтобы получить реферальную ссылку.'
+      },
+      uz: {
+        nav: { catalog: 'Katalog', orders: 'Xaridlar', referrals: 'Referallar', admin: 'Admin' },
+        signIn: 'Kirish', signOut: 'Chiqish',
+        heroTitle: 'O‘yin donatlari va Steam to‘ldirish — tezkor yetkazib berish',
+        heroSub: 'Steam, Roblox, Brawl Stars, MLBB, Telegram Stars va AI obunalarni so‘m (UZS), rubl va dollarda to‘ldiring.',
+        heroCta: 'Mahsulot tanlash', search: 'O‘yin, Steam yoki mahsulot qidirish...',
+        allGames: 'Barchasi', cats: { ALL: 'Barchasi', currency: 'Valyuta', pass: 'Passlar', subscription: 'Obunalar', bundle: 'Steam/To‘plam' },
+        auto: 'Avto-berish', stock: 'Mavjud', buy: 'Sotib olish', showMore: 'Ko‘proq ko‘rsatish', feeFrom: 'Komissiya:',
+        checkout: 'Buyurtmani rasmiylashtirish', qty: 'Miqdori',
+        nickLbl: 'O‘yin nikneyimi / Steam login / ID *', nickPh: 'Masalan: Player123 yoki steam_login',
+        contactLbl: 'Bog‘lanish uchun telefon yoki Telegram *', contactPh: '+998 90 123 45 67 yoki @username',
+        passLbl: 'Parol (akkauntga kirish kerak bo‘lsa)', passPh: 'Ixtiyoriy',
+        commLbl: 'Buyurtma izohi', commPh: 'Mintaqa, server yoki izoh...',
+        refLbl: 'Referal kodi', payTitle: 'To‘lov usuli va karta raqami',
+        payMethods: { card_transfer: 'Egasining kartasiga o‘tkazma', sbp: 'Tezkor to‘lov (SBP)', card_gateway: 'Onlayn karta', crypto: 'USDT (TRC-20)' },
+        copy: 'Nusxalash', copied: 'Nusxalandi', total: 'Jami to‘lov',
+        submit: 'Buyurtma berish', sendTg: 'Telegramga yuborish (@Ibrohim0077_700)',
+        errNick: 'Nikneyim, login yoki ID kiriting (kamida 2 belgi).',
+        errContact: 'Bog‘lanish uchun telefon yoki Telegram kiriting (kamida 3 belgi).',
+        ordersEmpty: 'Hozircha xaridlar yo‘q.', refSignIn: 'Referal havola olish uchun Google orqali kiring.'
+      },
+      en: {
+        nav: { catalog: 'Catalog', orders: 'Orders', referrals: 'Referrals', admin: 'Admin' },
+        signIn: 'Sign In', signOut: 'Sign Out',
+        heroTitle: 'Game Top-Ups & Steam Funding with Instant Delivery',
+        heroSub: 'Top up Steam, Roblox, Brawl Stars, MLBB, Telegram Stars and AI plans in UZS, RUB & USD.',
+        heroCta: 'Browse Catalog', search: 'Search games, Steam or items...',
+        allGames: 'All Games', cats: { ALL: 'All', currency: 'Currency', pass: 'Passes', subscription: 'Subscriptions', bundle: 'Bundles/Steam' },
+        auto: 'Auto-delivery', stock: 'In stock', buy: 'Buy Now', showMore: 'Show more', feeFrom: 'Fee from',
+        checkout: 'Complete Order', qty: 'Quantity',
+        nickLbl: 'Game Nickname / Steam Login / ID *', nickPh: 'e.g. Player123 or steam_login',
+        contactLbl: 'Phone Number or Telegram @username *', contactPh: '+998 90 123 45 67 or @username',
+        passLbl: 'Password (if login required)', passPh: 'Optional',
+        commLbl: 'Order Comment', commPh: 'Region, server or notes...',
+        refLbl: 'Referral Code', payTitle: 'Payment Method & Card',
+        payMethods: { card_transfer: 'Bank Card Transfer', sbp: 'Fast Pay (SBP)', card_gateway: 'Online Card', crypto: 'USDT (TRC-20)' },
+        copy: 'Copy', copied: 'Copied', total: 'Total Due',
+        submit: 'Place Order', sendTg: 'Send Order to Telegram (@Ibrohim0077_700)',
+        errNick: 'Please enter your nickname, login, or ID (min 2 chars).',
+        errContact: 'Please enter your phone number or Telegram (min 3 chars).',
+        ordersEmpty: 'No orders yet.', refSignIn: 'Sign in with Google to get your referral link.'
+      }
+    };
+
+    const CURR_META = {
+      UZS: { sym: "so'm", lbl: 'UZS' }, RUB: { sym: '₽', lbl: 'RUB' },
+      USD: { sym: '$', lbl: 'USD' }, EUR: { sym: '€', lbl: 'EUR' },
+      KZT: { sym: '₸', lbl: 'KZT' }, UAH: { sym: '₴', lbl: 'UAH' }
+    };
+
+    const state = {
+      tab: 'catalog', lang: 'ru', currency: 'UZS',
+      game: 'ALL', category: 'ALL', search: '', visible: 18,
+      settings: { ...DEFAULT_SETTINGS }, products: [...DEFAULT_PRODUCTS],
+      user: null, isAdmin: false, profile: null,
+      orders: JSON.parse(localStorage.getItem('gs_orders_v1') || '[]'),
+      credNick: localStorage.getItem('gs_nick') || '',
+      adminOrders: []
+    };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const rateOf = (c) => c === 'UZS' ? (state.settings.rateUZS || UZS_RATE) : c === 'RUB' ? state.settings.rateRUB : c === 'EUR' ? state.settings.rateEUR : c === 'KZT' ? state.settings.rateKZT : c === 'UAH' ? state.settings.rateUAH : 1;
+    const fmt = (usd, c = state.currency) => {
+      const val = usd * rateOf(c);
+      if (c === 'UZS' || c === 'RUB' || c === 'KZT' || c === 'UAH') return `${Math.round(val).toLocaleString('ru-RU')} ${CURR_META[c].sym}`;
+      return `${CURR_META[c].sym}${val.toFixed(2)}`;
+    };
+    const prodTitle = (p) => state.lang === 'en' ? p.titleEn : state.lang === 'uz' ? (p.titleUz || p.titleRu) : p.titleRu;
+    const prodDesc = (p) => state.lang === 'en' ? p.descriptionEn : state.lang === 'uz' ? (p.descriptionUz || p.descriptionRu) : p.descriptionRu;
+    const artGrad = (k) => {
+      k = (k || '').toLowerCase();
+      if (k.includes('steam')) return 'linear-gradient(135deg,#0f172a,#1b2838,#264663)';
+      if (k.includes('telegram')) return 'linear-gradient(135deg,#0b1d3a,#12396b,#1d63b8)';
+      if (k.includes('ai')) return 'linear-gradient(135deg,#0b0f19,#151d2e,#1e293b)';
+      if (k.includes('standoff')) return 'linear-gradient(135deg,#181512,#29221a,#453118)';
+      if (k.includes('treadmill')) return 'linear-gradient(135deg,#071f1a,#0e3a32,#134e4a)';
+      if (k.includes('brawl')) return 'linear-gradient(135deg,#1e1b38,#283366,#1d4ed8)';
+      if (k.includes('mlbb')) return 'linear-gradient(135deg,#171e2e,#26324b,#3b4b6b)';
+      return 'linear-gradient(135deg,#111318,#1d222b,#2b3340)';
+    };
+
+    function renderHeader() {
+      const t = I18N[state.lang];
+      const nav = document.getElementById('navBar');
+      const tabs = [['catalog', t.nav.catalog], ['orders', t.nav.orders], ['referrals', t.nav.referrals]];
+      if (state.isAdmin) tabs.push(['admin', t.nav.admin]);
+      nav.innerHTML = tabs.map(([k, l]) => `<button type="button" class="nav-btn ${state.tab===k?'active':''}" data-tab="${k}">${esc(l)}</button>`).join('');
+      nav.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); });
+      const authBtn = document.getElementById('openAuthBtn');
+      authBtn.textContent = state.user ? (state.user.displayName || state.user.email.split('@')[0]) : (state.credNick || t.signIn);
+    }
+
+    function renderCatalog() {
+      const t = I18N[state.lang];
+      const games = ['ALL', ...new Set(state.products.map(p => p.game))];
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        if (p.active === false) return false;
+        if (state.game !== 'ALL' && p.game !== state.game) return false;
+        if (state.category !== 'ALL' && p.category !== state.category) return false;
+        if (!q) return true;
+        return prodTitle(p).toLowerCase().includes(q) || p.game.toLowerCase().includes(q) || prodDesc(p).toLowerCase().includes(q);
+      });
+      const showAll = state.game !== 'ALL' || q.length > 0;
+      const shown = showAll ? filtered : filtered.slice(0, state.visible);
+      const minFee = Math.min(state.settings.feeCardTransfer, state.settings.feeSbp, state.settings.feeCardGateway, state.settings.feeCrypto);
+
+      return `
+        <div class="container hero-wrap">
+          <div class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-left">
+              <div>
+                <div class="kicker"><span>${esc(t.auto)} 24/7</span><span>·</span><span>UZS / RUB / USD</span><span>·</span><span>Games Shop</span></div>
+                <h1>${esc(t.heroTitle)}</h1>
+                <p class="hero-sub">${esc(t.heroSub)}</p>
+              </div>
+              <div class="hero-actions">
+                <a href="#catalog-grid" class="btn-primary">${esc(t.heroCta)}</a>
+                <span class="nums" style="font-size:12px;color:#94a3b8">${esc(t.feeFrom)} ${minFee}%</span>
+                <a href="${SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="hero-link">@Ibrohim0077_700</a>
+                <a href="https://t.me/isbot_kanal0077" target="_blank" rel="noopener noreferrer" class="hero-link muted">@isbot_kanal0077</a>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="row-between" style="font-size:12px;color:#cbd5e1">
+                <span>Games Shop</span><span class="font-mono nums">${state.products.length} items</span>
+              </div>
+              <div class="showcase-grid">
+                <div class="showcase-box"><div class="lbl">Telegram Stars</div><div class="val nums">50 – 1 000</div></div>
+                <div class="showcase-box"><div class="lbl">Steam Donate</div><div class="val nums">$1 – $50</div></div>
+                <div class="showcase-box"><div class="lbl">Roblox & Plus</div><div class="val nums">40 – 24 000</div></div>
+                <div class="showcase-box"><div class="lbl">AI Pro</div><div class="val">Claude · GPT · Gemini</div></div>
+              </div>
+              <div class="font-mono nums" style="font-size:12px;color:#94a3b8">${esc(state.settings.cardNumber)} · ${esc(state.settings.bankName)}</div>
+            </div>
+          </div>
+        </div>
+
+        <section id="catalog-grid" class="container section">
+          <div class="toolbar">
+            <div style="flex:1;min-width:0">
+              <input id="searchBox" class="search-input" type="text" value="${esc(state.search)}" placeholder="${esc(t.search)}" />
+            </div>
+            <div class="switch-row">
+              <div class="seg">${Object.keys(CURR_META).map(c => `<button type="button" class="seg-btn ${state.currency===c?'active':''}" data-curr="${c}">${c}</button>`).join('')}</div>
+              <div class="seg">${['ru','uz','en'].map(l => `<button type="button" class="seg-btn ${state.lang===l?'active':''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <div class="games-scroll">${games.map(g => `<button type="button" class="game-tab ${state.game===g?'active':''}" data-game="${esc(g)}">${g==='ALL'?esc(t.allGames):esc(g)}</button>`).join('')}</div>
+            <div class="seg" style="background:#e2e8f0">${Object.entries(t.cats).map(([k,l]) => `<button type="button" class="seg-btn ${state.category===k?'active':''}" data-cat="${k}">${esc(l)}</button>`).join('')}</div>
+          </div>
+
+          <div class="grid">
+            ${shown.map(p => `
+              <article class="card">
+                <div class="art" style="background:${artGrad(p.imageKey)}">
+                  <div class="art-glow"></div>
+                  <div class="art-top"><span>${esc(p.game)}</span><span class="font-mono">GS</span></div>
+                  <div class="art-title">${esc(prodTitle(p))}</div>
+                </div>
+                <div class="card-body">
+                  <div>
+                    <div class="meta"><span>${esc(p.game)}</span><span>·</span><span>${esc(t.auto)}</span><span>·</span><span class="nums">${esc(t.stock)} (${p.stockCount})</span></div>
+                    <h3 class="card-title">${esc(prodTitle(p))}</h3>
+                    <p class="card-desc">${esc(prodDesc(p))}</p>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <div class="price nums">${esc(fmt(p.priceUsd))}</div>
+                      <div class="fee-note nums">${esc(t.feeFrom)} ${minFee}%</div>
+                    </div>
+                    <button type="button" class="btn-primary" data-buy="${esc(p.id)}">${esc(t.buy)}</button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+          ${!showAll && filtered.length > shown.length ? `<div style="text-align:center;margin-top:24px"><button type="button" id="moreBtn" class="btn-outline nums">${esc(t.showMore)} (${filtered.length - shown.length})</button></div>` : ''}
+        </section>
+      `;
+    }
+
+    function renderOrders() {
+      const t = I18N[state.lang];
+      const list = state.orders;
+      return `
+        <section class="container section stack">
+          <h1 style="font-size:26px">${esc(t.nav.orders)}</h1>
+          ${!list.length ? `<div class="panel" style="color:var(--muted)">${esc(t.ordersEmpty)}</div>` : list.map(o => `
+            <div class="panel row-between">
+              <div>
+                <div class="meta"><span class="font-mono" style="color:var(--text);font-weight:700">#${esc(o.orderCode)}</span><span>·</span><span>${esc(o.game)}</span><span>·</span><span>${esc(o.gameNickname)}</span><span>·</span><span>${esc(o.contactInfo || '')}</span></div>
+                <div style="font-weight:700;margin-top:6px">${esc(o.productTitle)} × ${o.quantity}</div>
+                ${o.deliveredItem ? `<div class="font-mono" style="margin-top:6px;font-size:13px;color:var(--success)">${esc(o.deliveredItem)}</div>` : ''}
+              </div>
+              <div class="nums" style="font-weight:700;font-size:16px">${esc(fmt(o.totalUsd, o.currency))}</div>
+            </div>
+          `).join('')}
+        </section>`;
+    }
+
+    function renderReferrals() {
+      const t = I18N[state.lang];
+      const code = state.profile?.referralCode || (state.user ? `REF-${state.user.uid.slice(0,6).toUpperCase()}` : '');
+      const url = code ? `${location.origin}${location.pathname}?ref=${code}` : '';
+      return `
+        <section class="container section stack">
+          <h1 style="font-size:26px">${esc(t.nav.referrals)}</h1>
+          ${!state.user ? `<div class="panel stack"><p style="margin:0;color:var(--muted)">${esc(t.refSignIn)}</p><div><button type="button" id="refLoginBtn" class="btn-primary">Google</button></div></div>` : `
+            <div class="panel stack">
+              <div class="row-between"><span style="font-size:13px;color:var(--muted)">${esc(t.refLbl)}</span><strong class="font-mono">${esc(code)}</strong></div>
+              <input class="input font-mono" readonly value="${esc(url)}" />
+            </div>`}
+        </section>`;
+    }
+
+    function renderAdmin() {
+      if (!state.isAdmin) return `<section class="container section"><div class="panel">Admin only (${ADMIN_EMAIL})</div></section>`;
+      const all = [...state.adminOrders, ...state.orders];
+      return `
+        <section class="container section stack">
+          <div class="row-between">
+            <h1 style="font-size:26px">Admin — Games Shop</h1>
+            <button type="button" id="seedBtn" class="btn-primary">Синхронизировать 105 товаров с Firebase</button>
+          </div>
+          <div class="panel stack">
+            <h3 style="font-size:16px">Карта владельца</h3>
+            <div class="form-grid-2">
+              <div><label class="field-label">Номер карты</label><input id="admCard" class="input font-mono" value="${esc(state.settings.cardNumber)}" /></div>
+              <div><label class="field-label">Получатель</label><input id="admHolder" class="input" value="${esc(state.settings.cardHolder)}" /></div>
+            </div>
+            <div><button type="button" id="saveSetBtn" class="btn-dark">Сохранить карту в Firebase</button></div>
+          </div>
+          <div class="stack">
+            <h3 style="font-size:16px">Заказы (${all.length})</h3>
+            ${all.map(o => `<div class="panel"><div class="meta"><strong class="font-mono">#${esc(o.orderCode)}</strong><span>·</span><span>${esc(o.gameNickname)}</span><span>·</span><span>${esc(o.contactInfo||'')}</span><span>·</span><strong>${esc(fmt(o.totalUsd, o.currency))}</strong></div><div style="margin-top:6px;font-weight:600">${esc(o.productTitle)} × ${o.quantity}</div></div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function openAuthModal() {
+      const t = I18N[state.lang];
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="backdrop" id="modalBd">
+          <div class="modal sm">
+            <div class="modal-head"><strong>${esc(t.signIn)}</strong><button type="button" class="close-btn" id="closeMd">×</button></div>
+            <div class="modal-body">
+              ${state.user ? `<div class="box-soft">${esc(state.user.email)}</div><button type="button" id="gOutBtn" class="btn-outline">${esc(t.signOut)}</button>` :
+                `<button type="button" id="gInBtn" class="btn-primary" style="width:100%">Google Аккаунт</button>`}
+              <div class="box-soft stack">
+                <label class="field-label">${esc(t.nickLbl)}</label>
+                <input id="credNickIn" class="input" value="${esc(state.credNick)}" placeholder="${esc(t.nickPh)}" />
+                <button type="button" id="saveCredBtn" class="btn-dark">Сохранить ник</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('closeMd').onclick = () => root.innerHTML = '';
+      document.getElementById('modalBd').onclick = (e) => { if (e.target.id === 'modalBd') root.innerHTML = ''; };
+      const gIn = document.getElementById('gInBtn');
+      if (gIn) gIn.onclick = async () => { if (auth) { await signInWithPopup(auth, googleProvider); root.innerHTML = ''; } };
+      const gOut = document.getElementById('gOutBtn');
+      if (gOut) gOut.onclick = async () => { if (auth) { await signOut(auth); root.innerHTML = ''; } };
+      document.getElementById('saveCredBtn').onclick = () => {
+        state.credNick = document.getElementById('credNickIn').value.trim();
+        localStorage.setItem('gs_nick', state.credNick);
+        root.innerHTML = ''; renderHeader();
+      };
+    }
+
+    function openCheckout(product) {
+      const t = I18N[state.lang];
+      const root = document.getElementById('modalRoot');
+      let qty = 1, pay = 'card_transfer';
+
+      const draw = () => {
+        const sub = product.priceUsd * qty;
+        const feePct = pay === 'card_transfer' ? state.settings.feeCardTransfer : pay === 'sbp' ? state.settings.feeSbp : pay === 'card_gateway' ? state.settings.feeCardGateway : state.settings.feeCrypto;
+        const comm = sub * feePct / 100;
+        const tot = sub + comm;
+        root.innerHTML = `
+          <div class="backdrop" id="modalBd">
+            <div class="modal">
+              <div class="modal-head">
+                <div style="min-width:0"><div style="font-size:12px;color:var(--muted)">${esc(product.game)}</div><strong style="font-size:16px">${esc(prodTitle(product))}</strong></div>
+                <button type="button" class="close-btn" id="closeMd">×</button>
+              </div>
+              <form class="modal-body" id="chkForm">
+                <div id="chkErr" class="alert err hidden"></div>
+                <div class="box-soft row-between">
+                  <div><div style="font-weight:600">${esc(t.qty)}</div><div class="nums" style="font-size:12px;color:var(--muted)">${esc(fmt(product.priceUsd))} / 1</div></div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <button type="button" class="btn-outline" id="qMinus" style="padding:0 12px;min-height:36px">-</button>
+                    <strong class="nums" id="qVal">${qty}</strong>
+                    <button type="button" class="btn-outline" id="qPlus" style="padding:0 12px;min-height:36px">+</button>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div><label class="field-label">${esc(t.nickLbl)}</label><input id="fNick" class="input" required minlength="2" maxlength="80" value="${esc(state.credNick)}" placeholder="${esc(t.nickPh)}" /></div>
+                  <div><label class="field-label">${esc(t.contactLbl)}</label><input id="fContact" class="input" required minlength="3" maxlength="120" placeholder="${esc(t.contactPh)}" /></div>
+                </div>
+                <div><label class="field-label">${esc(t.passLbl)}</label><input id="fPass" type="password" class="input" maxlength="128" placeholder="${esc(t.passPh)}" /></div>
+                <div><label class="field-label">${esc(t.commLbl)}</label><textarea id="fComm" class="textarea" maxlength="500" placeholder="${esc(t.commPh)}"></textarea></div>
+                <div>
+                  <label class="field-label">${esc(t.payTitle)}</label>
+                  <div class="pay-grid">
+                    ${Object.entries(t.payMethods).map(([k,l]) => `<button type="button" class="pay-opt ${pay===k?'active':''}" data-pay="${k}"><div style="font-weight:600;font-size:13px">${esc(l)}</div></button>`).join('')}
+                  </div>
+                </div>
+                ${pay==='card_transfer' ? `<div class="box-soft row-between"><div><div style="font-size:11px;color:var(--muted)">${esc(state.settings.bankName)} · ${esc(state.settings.cardHolder)}</div><strong class="font-mono nums">${esc(state.settings.cardNumber)}</strong></div><button type="button" id="copyCard" class="btn-outline">${esc(t.copy)}</button></div>` : ''}
+                <div class="box-soft row-between"><span>${esc(t.total)}</span><strong class="nums" style="font-size:18px">${esc(fmt(tot))}</strong></div>
+                <button type="submit" class="btn-primary" style="width:100%">${esc(t.submit)}</button>
+              </form>
+            </div>
+          </div>`;
+        document.getElementById('closeMd').onclick = () => root.innerHTML = '';
+        document.getElementById('modalBd').onclick = (e) => { if (e.target.id === 'modalBd') root.innerHTML = ''; };
+        document.getElementById('qMinus').onclick = () => { if (qty > 1) { qty--; draw(); } };
+        document.getElementById('qPlus').onclick = () => { if (qty < 50) { qty++; draw(); } };
+        root.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { pay = b.dataset.pay; draw(); });
+        const cp = document.getElementById('copyCard');
+        if (cp) cp.onclick = () => { navigator.clipboard?.writeText(state.settings.cardNumber); cp.textContent = t.copied; };
+
+        document.getElementById('chkForm').onsubmit = async (ev) => {
+          ev.preventDefault();
+          const nick = document.getElementById('fNick').value.trim();
+          const contact = document.getElementById('fContact').value.trim();
+          const commTxt = document.getElementById('fComm').value.trim();
+          const errEl = document.getElementById('chkErr');
+          if (nick.length < 2) { errEl.textContent = t.errNick; errEl.classList.remove('hidden'); return; }
+          if (contact.length < 3) { errEl.textContent = t.errContact; errEl.classList.remove('hidden'); return; }
+
+          const code = 'GS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          const instant = pay !== 'card_transfer';
+          const voucher = instant ? `${product.game.slice(0,4).toUpperCase().replace(/[^A-Z0-9]/g,'')}-${Math.random().toString(36).slice(2,6).toUpperCase()}-${code.slice(-4)}` : '';
+          const rec = {
+            orderCode: code, userId: state.user?.uid || 'guest_session', userEmail: state.user?.email || '',
+            productId: product.id, productTitle: prodTitle(product), game: product.game, quantity: qty,
+            currency: state.currency, subtotalUsd: sub, commissionUsd: comm, discountUsd: 0,
+            totalUsd: tot, totalDisplay: Number((tot * rateOf(state.currency)).toFixed(2)),
+            paymentMethod: pay, authMode: state.user ? 'google' : 'credentials',
+            gameNickname: nick, contactInfo: contact, comment: commTxt, referralCodeUsed: '',
+            status: instant ? 'delivered' : 'pending_payment', deliveredItem: voucher, telegramSent: false
+          };
+          state.orders.unshift(rec);
+          localStorage.setItem('gs_orders_v1', JSON.stringify(state.orders.slice(0, 30)));
+          if (db && state.user?.emailVerified) {
+            try {
+              const pSnap = await getDoc(doc(db, 'products', product.id));
+              if (pSnap.exists()) await setDoc(doc(db, 'orders', code), { ...rec, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+            } catch (e) { console.warn(e); }
+          }
+          const tgMsg = encodeURIComponent(`Заказ #${code}\nТовар: ${rec.productTitle} x${qty}\nСумма: ${fmt(tot)}\nНик/ID: ${nick}\nСвязь: ${contact}${commTxt?'\nКомментарий: '+commTxt:''}`);
+          root.querySelector('.modal-body').innerHTML = `
+            <div class="alert ok"><strong>#${esc(code)}</strong> — ${esc(fmt(tot))}</div>
+            ${voucher ? `<div class="box-soft"><div style="font-size:12px;color:var(--muted)">Код автовыдачи</div><strong class="font-mono">${esc(voucher)}</strong></div>` : ''}
+            <a href="${SUPPORT_URL}?text=${tgMsg}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;text-align:center">${esc(t.sendTg)}</a>
+            <button type="button" id="doneMd" class="btn-dark" style="width:100%">OK</button>`;
+          document.getElementById('doneMd').onclick = () => { root.innerHTML = ''; render(); };
+        };
+      };
+      draw();
+    }
+
+    function render() {
+      renderHeader();
+      const main = document.getElementById('appRoot');
+      if (state.tab === 'orders') main.innerHTML = renderOrders();
+      else if (state.tab === 'referrals') main.innerHTML = renderReferrals();
+      else if (state.tab === 'admin') main.innerHTML = renderAdmin();
+      else main.innerHTML = renderCatalog();
+
+      const sb = document.getElementById('searchBox');
+      if (sb) sb.oninput = (e) => { state.search = e.target.value; render(); const el = document.getElementById('searchBox'); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); };
+      main.querySelectorAll('[data-curr]').forEach(b => b.onclick = () => { state.currency = b.dataset.curr; render(); });
+      main.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { state.lang = b.dataset.lang; render(); });
+      main.querySelectorAll('[data-game]').forEach(b => b.onclick = () => { state.game = b.dataset.game; state.visible = 18; render(); });
+      main.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { state.category = b.dataset.cat; state.visible = 18; render(); });
+      main.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const p = state.products.find(x => x.id === b.dataset.buy); if (p) openCheckout(p); });
+      const mb = document.getElementById('moreBtn');
+      if (mb) mb.onclick = () => { state.visible += 24; render(); };
+      const rl = document.getElementById('refLoginBtn');
+      if (rl) rl.onclick = openAuthModal;
+
+      const seedBtn = document.getElementById('seedBtn');
+      if (seedBtn && db) seedBtn.onclick = async () => {
+        const batch = writeBatch(db);
+        batch.set(doc(db, 'settings', 'store'), { ...state.settings, updatedAt: serverTimestamp() });
+        for (const p of DEFAULT_PRODUCTS) batch.set(doc(db, 'products', p.id), { ...p, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        await batch.commit();
+        seedBtn.textContent = 'Готово (105 товаров в Firebase)';
+      };
+      const saveSetBtn = document.getElementById('saveSetBtn');
+      if (saveSetBtn && db) saveSetBtn.onclick = async () => {
+        state.settings.cardNumber = document.getElementById('admCard').value.trim();
+        state.settings.cardHolder = document.getElementById('admHolder').value.trim();
+        await setDoc(doc(db, 'settings', 'store'), { ...state.settings, updatedAt: serverTimestamp() });
+        saveSetBtn.textContent = 'Сохранено';
+      };
+    }
+
+    document.getElementById('brandBtn').onclick = () => { state.tab = 'catalog'; render(); };
+    document.getElementById('openAuthBtn').onclick = openAuthModal;
+
+    if (auth) {
+      onAuthStateChanged(auth, async (u) => {
+        state.user = u;
+        state.isAdmin = Boolean(u && u.emailVerified && u.email === ADMIN_EMAIL);
+        if (u && u.emailVerified && db) {
+          try {
+            const uSnap = await getDoc(doc(db, 'users', u.uid));
+            if (uSnap.exists()) state.profile = uSnap.data();
+            const oSnap = await getDocs(query(collection(db, 'orders'), where('userId', '==', u.uid), limit(50)));
+            if (!oSnap.empty) state.orders = oSnap.docs.map(d => d.data());
+            if (state.isAdmin) {
+              const aSnap = await getDocs(query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(50)));
+              state.adminOrders = aSnap.docs.map(d => d.data());
+            }
+          } catch (e) { console.warn(e); }
+        }
+        render();
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
